@@ -18,9 +18,7 @@ export default async function handler(req, res) {
 
     try {
         let inputUrl = url.trim();
-
-        // Allow a TikTok URL copied together with surrounding text.
-        const extracted = inputUrl.match(/https?:\\/\\/(?:www\\.|m\\.|vm\\.|vt\\.|v\\.)?tiktok\\.com\\/[^\\s<>"']+/i);
+        const extracted = inputUrl.match(/https?:\/\/(?:www\.|m\.|vm\.|vt\.|v\.)?tiktok\.com\/[^\s<>"']+/i);
         if (extracted) inputUrl = extracted[0].replace(/[),.;]+$/, '');
 
         let parsed;
@@ -40,7 +38,7 @@ export default async function handler(req, res) {
         const isShortLink = ['vm.tiktok.com', 'vt.tiktok.com', 'v.tiktok.com'].includes(host);
         const normalizedUrl = isShortLink
             ? originalUrl
-            : `https://www.tiktok.com${parsed.pathname}`;
+            : \`https://www.tiktok.com\${parsed.pathname}\`;
 
         const requestHeaders = {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36',
@@ -60,7 +58,7 @@ export default async function handler(req, res) {
                 try {
                     result = JSON.parse(body);
                 } catch {
-                    // Upstream sometimes responds with an HTML error page.
+                    // The provider may return an HTML error page instead of JSON.
                 }
                 return {
                     ok: response.ok,
@@ -74,7 +72,7 @@ export default async function handler(req, res) {
         }
 
         async function requestTikwmGet(targetUrl) {
-            const endpoint = `https://www.tikwm.com/api/?url=${encodeURIComponent(targetUrl)}&hd=1`;
+            const endpoint = \`https://www.tikwm.com/api/?url=\${encodeURIComponent(targetUrl)}&hd=1\`;
             return fetchWithTimeout(endpoint, {
                 method: 'GET',
                 headers: {
@@ -96,18 +94,11 @@ export default async function handler(req, res) {
             });
         }
 
-        // Try each supported request shape independently. A network timeout on one
-        // attempt must not prevent the remaining fallback attempts from running.
-        const attempts = [
-            () => requestTikwmGet(normalizedUrl)
-        ];
-        if (originalUrl !== normalizedUrl) {
-            attempts.push(() => requestTikwmGet(originalUrl));
-        }
+        // A failed or timed-out request must not block the remaining fallbacks.
+        const attempts = [() => requestTikwmGet(normalizedUrl)];
+        if (originalUrl !== normalizedUrl) attempts.push(() => requestTikwmGet(originalUrl));
         attempts.push(() => requestTikwmPost(normalizedUrl));
-        if (originalUrl !== normalizedUrl) {
-            attempts.push(() => requestTikwmPost(originalUrl));
-        }
+        if (originalUrl !== normalizedUrl) attempts.push(() => requestTikwmPost(originalUrl));
 
         let upstream = null;
         let lastFailure = null;
@@ -135,7 +126,6 @@ export default async function handler(req, res) {
             } else {
                 console.error('TikWM request failed:', lastFailure?.name || 'UnknownError');
             }
-
             return res.status(502).json({
                 error: 'Layanan TikTok belum bisa memproses video saat ini. Coba lagi nanti atau gunakan link video lain.'
             });
@@ -146,17 +136,14 @@ export default async function handler(req, res) {
             ? (data.music || data.music_info?.play)
             : (data.hdplay || data.play);
 
-        if (typeof mediaUrl !== 'string' || !/^https?:\\/\\//i.test(mediaUrl)) {
+        if (typeof mediaUrl !== 'string' || !/^https?:\/\//i.test(mediaUrl)) {
             return res.status(404).json({
-                error: `URL ${format.toUpperCase()} tidak ditemukan dari layanan TikTok.`
+                error: \`URL \${format.toUpperCase()} tidak ditemukan dari layanan TikTok.\`
             });
         }
 
         const title = String(data.title || 'TikTok');
-        const safeTitle = title
-            .trim()
-            .replace(/[\\\\/:*?"<>|]/g, '_')
-            .slice(0, 90) || 'TikTok';
+        const safeTitle = title.trim().replace(/[\\/:*?"<>|]/g, '_').slice(0, 90) || 'TikTok';
         const duration = Number(data.duration ?? data.video?.duration ?? 0) || 0;
 
         return res.status(200).json({
@@ -165,9 +152,9 @@ export default async function handler(req, res) {
             format,
             media_url: mediaUrl,
             title,
-            author: data.author?.unique_id ? `@${data.author.unique_id}` : '@unknown',
+            author: data.author?.unique_id ? \`@\${data.author.unique_id}\` : '@unknown',
             duration,
-            filename: `${safeTitle}.${format}`
+            filename: \`\${safeTitle}.\${format}\`
         });
     } catch (error) {
         console.error('TikTok API error:', error?.name || 'UnknownError');
