@@ -276,6 +276,36 @@
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
+<style>
+/* Responsive refinements for tablets and phones */
+@media (min-width: 761px) and (max-width: 1100px){
+ .page-shell,.page,.container,main{max-width:100%;width:100%}
+ .workspace{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px}
+ .panel{min-width:0;padding:clamp(20px,2.5vw,28px)}
+ .resolution-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .image-preview{max-width:100%;height:auto;max-height:440px;object-fit:contain}
+}
+@media (max-width: 760px){
+ body{padding-left:16px;padding-right:16px}
+ .page-shell,.page,.container,main{width:100%;max-width:100%}
+ .workspace{grid-template-columns:minmax(0,1fr);gap:16px}
+ .panel{min-width:0;padding:20px}
+ .resolution-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .image-preview{max-width:100%;height:auto;max-height:55vh;object-fit:contain}
+ .site-footer{flex-wrap:wrap;gap:8px}
+}
+@media (max-width: 480px){
+ body{padding:10px}
+ .panel{padding:16px;border-radius:16px}
+ .resolution-grid{gap:8px}
+ .resolution-card{min-width:0;padding:12px 10px}
+ .resolution-size{font-size:.72rem}
+ .upload-area{min-height:190px}
+ .primary-button{width:100%;min-height:48px}
+ .page-intro h1{font-size:clamp(2rem,10vw,2.7rem)}
+ .site-footer{font-size:.75rem}
+}
+</style>
 </head>
 <body>
   <main class="app-shell">
