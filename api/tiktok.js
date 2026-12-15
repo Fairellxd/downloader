@@ -38,7 +38,7 @@ export default async function handler(req, res) {
         const isShortLink = ['vm.tiktok.com', 'vt.tiktok.com', 'v.tiktok.com'].includes(host);
         const normalizedUrl = isShortLink
             ? originalUrl
-            : \`https://www.tiktok.com\${parsed.pathname}\`;
+            : `https://www.tiktok.com${parsed.pathname}`;
 
         const requestHeaders = {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36',
@@ -72,7 +72,7 @@ export default async function handler(req, res) {
         }
 
         async function requestTikwmGet(targetUrl) {
-            const endpoint = \`https://www.tikwm.com/api/?url=\${encodeURIComponent(targetUrl)}&hd=1\`;
+            const endpoint = `https://www.tikwm.com/api/?url=${encodeURIComponent(targetUrl)}&hd=1`;
             return fetchWithTimeout(endpoint, {
                 method: 'GET',
                 headers: {
@@ -138,7 +138,7 @@ export default async function handler(req, res) {
 
         if (typeof mediaUrl !== 'string' || !/^https?:\/\//i.test(mediaUrl)) {
             return res.status(404).json({
-                error: \`URL \${format.toUpperCase()} tidak ditemukan dari layanan TikTok.\`
+                error: `URL ${format.toUpperCase()} tidak ditemukan dari layanan TikTok.`
             });
         }
 
@@ -152,9 +152,9 @@ export default async function handler(req, res) {
             format,
             media_url: mediaUrl,
             title,
-            author: data.author?.unique_id ? \`@\${data.author.unique_id}\` : '@unknown',
+            author: data.author?.unique_id ? `@${data.author.unique_id}` : '@unknown',
             duration,
-            filename: \`\${safeTitle}.\${format}\`
+            filename: `${safeTitle}.${format}`
         });
     } catch (error) {
         console.error('TikTok API error:', error?.name || 'UnknownError');
