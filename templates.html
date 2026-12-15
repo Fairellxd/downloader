@@ -6,19 +6,21 @@
 <style>
 :root{--bg:#0b0c0d;--panel:#131716;--panel2:#1b211e;--line:#303a34;--text:#f4f3ee;--muted:#9ba69e;--gold:#c8a96b;--sage:#8b9b86}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#c8a96b12,transparent 35%),var(--bg);color:var(--text);font:14px/1.5 'DM Sans',Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:22px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{font-weight:800;letter-spacing:.16em;font-size:20px;color:var(--gold);text-decoration:none}.toplinks{display:flex;gap:9px;flex-wrap:wrap}.toplinks a,.toplinks button,.btn{border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:var(--panel);color:var(--text);text-decoration:none}.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:28px 0}.eyebrow{color:var(--sage);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:8px 0}.hero p{color:var(--muted);max-width:650px;margin:0}.tag{border:1px solid #c8a96b55;color:var(--gold);border-radius:99px;padding:7px 12px;white-space:nowrap}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{padding:9px 15px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px}.tab.active{background:#c8a96b1b;color:var(--gold);border-color:#c8a96b88}.templates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.template{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s}.template:hover,.template.selected{border-color:var(--gold);transform:translateY(-2px)}.thumb{aspect-ratio:9/13;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(145deg,#26332e,#0d1110)}.thumb:before{content:'';position:absolute;inset:12%;border:1px solid #ffffff44;border-radius:8px}.thumb .sample{font-size:clamp(20px,3vw,35px);font-weight:900;letter-spacing:.08em;text-align:center;text-shadow:0 4px 20px #000}.thumb .mini{position:absolute;bottom:12%;font-size:10px;letter-spacing:.25em;color:#e5d5ad}.thumb.cinema{background:linear-gradient(145deg,#594a35,#10110f)}.thumb.clean{background:linear-gradient(145deg,#b7b6a4,#333d36);color:#101510}.thumb.clean .sample{text-shadow:none}.thumb.neon{background:linear-gradient(145deg,#252044,#101018)}.thumb.quote{background:linear-gradient(145deg,#51413c,#171311)}.template-info{padding:13px}.template-info strong{display:block}.template-info small{color:var(--muted)}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin-top:22px}.editor,.side{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;min-width:0}.editor-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.preview-wrap{background:#070908;border:1px solid var(--line);border-radius:13px;padding:14px;display:grid;place-items:center;min-height:390px}.preview-wrap canvas{display:block;max-width:100%;max-height:65vh;aspect-ratio:9/16;object-fit:contain;background:#111;width:auto;height:540px;border-radius:5px}.controls{display:grid;gap:13px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input[type=text],.field select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px}.field input[type=file]{width:100%;color:var(--muted);font-size:12px}.field input[type=range]{width:100%;accent-color:var(--gold)}.btn.primary{background:linear-gradient(120deg,#e2c98e,#b89558);color:#11150f;border:0;font-weight:800}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap}.media-list{display:grid;gap:7px}.media-item{display:flex;align-items:center;gap:9px;padding:8px;background:var(--panel2);border:1px solid var(--line);border-radius:9px}.media-item img{width:38px;height:48px;object-fit:cover;border-radius:5px}.media-item span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.media-item button{background:none;border:0;color:#d6a49a}.notice{font-size:12px;color:var(--muted);padding:10px;border:1px solid var(--line);border-radius:9px}.timeline{margin-top:15px;border-top:1px solid var(--line);padding-top:13px}.timeline-track{display:flex;gap:6px;overflow:auto;padding:5px 0}.clip{min-width:74px;height:46px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:var(--muted);font-size:11px}.clip.active{border-color:var(--gold);color:var(--gold)}.status{color:var(--sage);font-size:12px;min-height:18px}.footer{color:var(--muted);text-align:center;padding:30px 0 10px;font-size:12px}
-/* Viral-template landing layout */
-:root{--lime:#d4ff35;--bg:#080909;--panel:#111212;--line:#282a29;--muted:#858986}
-body{background:#080909;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+/* Rellify Studio visual system */
+:root{--bg:#0b0c0d;--panel:#131716;--panel2:#1b211e;--line:#303a34;--text:#f4f3ee;--muted:#9ba69e;--gold:#c8a96b;--sage:#8b9b86}
+body{background:radial-gradient(ellipse at 18% 0%,#c8a96b18,transparent 36%),radial-gradient(ellipse at 90% 85%,#8b9b8610,transparent 32%),var(--bg);font-family:'DM Sans',Segoe UI,Arial,sans-serif}
 .shell{max-width:1180px;padding:26px 30px}
-.topbar{margin-bottom:34px}.brand{color:#f5f5f5}.toplinks a{background:transparent;border-color:transparent;color:#aaa}.toplinks a:hover{color:var(--lime)}
-.hero{display:block;text-align:center;margin:34px auto 28px;max-width:900px}
-.hero .eyebrow{display:none}.hero h1{font-size:clamp(42px,7.3vw,76px);line-height:.99;letter-spacing:-.065em;font-weight:850;margin:0 auto 26px;max-width:900px}.hero h1 .lime{color:var(--lime)}
-.hero p{display:none}.hero .tag{display:none}
-.link-maker{max-width:850px;margin:0 auto 76px;text-align:left}.link-maker label{display:block;font-weight:700;margin:0 0 8px 3px;color:#eee}.link-row{display:flex;align-items:center;gap:10px;padding:5px 6px 5px 17px;border:1px solid #292b29;background:#111212;border-radius:16px;box-shadow:0 12px 40px #0008}.link-row .link-icon{color:#858986;font-size:18px}.link-row input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;padding:12px 0;font-size:15px}.link-row input::placeholder{color:#707571}.link-row button{border:0;border-radius:12px;background:var(--lime);color:#111;font-weight:800;padding:13px 20px;white-space:nowrap}.link-hint{text-align:center;color:#777d78;font-size:12px;margin:10px 0 0}
-.or-divider{display:flex;align-items:center;gap:14px;color:#737873;font-size:11px;letter-spacing:.2em;font-weight:800;margin:0 -30px 38px}.or-divider:before,.or-divider:after{content:'';height:1px;background:#252725;flex:1}
+.topbar{margin-bottom:30px}.brand{color:var(--gold);letter-spacing:.18em}.toplinks a{background:var(--panel);border-color:var(--line);color:var(--muted)}.toplinks a:hover{color:var(--gold);border-color:#c8a96b88}
+.hero{display:block;text-align:center;margin:38px auto 28px;max-width:920px}
+.hero .eyebrow,.hero p,.hero .tag{display:none}.hero h1{font-size:clamp(38px,6.5vw,70px);line-height:1.02;letter-spacing:-.055em;font-weight:850;margin:0 auto 26px;max-width:920px}.hero h1 .lime{color:var(--gold)}
+.link-maker{max-width:850px;margin:0 auto 64px;text-align:left}.link-maker label{display:block;font-weight:700;margin:0 0 8px 3px;color:var(--text)}
+.link-row{display:flex;align-items:center;gap:10px;padding:5px 6px 5px 17px;border:1px solid var(--line);background:var(--panel);border-radius:15px;box-shadow:0 12px 40px #0005}.link-row .link-icon{color:var(--sage);font-size:18px}.link-row input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);padding:12px 0;font-size:15px}.link-row input::placeholder{color:#737d76}.link-row button{border:0;border-radius:11px;background:linear-gradient(120deg,#e2c98e,#b89558);color:#151611;font-weight:800;padding:13px 20px;white-space:nowrap}.link-row button:disabled{opacity:.55;cursor:wait}.link-hint{text-align:center;color:var(--muted);font-size:12px;margin:10px 0 0}
+.or-divider{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:11px;letter-spacing:.2em;font-weight:800;margin:0 -30px 34px}.or-divider:before,.or-divider:after{content:'';height:1px;background:var(--line);flex:1}
 .own-heading{margin:0 0 20px}.own-heading h2{font-size:clamp(25px,4vw,36px);letter-spacing:-.04em;margin:0 0 6px}.own-heading p{color:var(--muted);margin:0}
-.tabs{margin:20px 0}.tab{border-radius:10px}.template{border-radius:13px}.workspace{margin-top:24px}
-@media(max-width:620px){.shell{padding:16px}.topbar{margin-bottom:28px}.hero{margin:26px auto 24px}.hero h1{font-size:clamp(38px,11vw,58px)}.link-maker{margin-bottom:56px}.link-row{gap:7px;padding-left:12px}.link-row button{padding:12px 13px;font-size:12px}.or-divider{margin-left:-16px;margin-right:-16px}.own-heading h2{font-size:27px}}
+.tabs{margin:20px 0}.tab{border-radius:10px}.tab.active{background:#c8a96b1b;color:var(--gold);border-color:#c8a96b88}.template{border-radius:14px}.template:hover,.template.selected{border-color:var(--gold)}.workspace{margin-top:24px}
+.btn.primary{background:linear-gradient(120deg,#e2c98e,#b89558);color:#151611;border:0;font-weight:800}
+@media(max-width:620px){.shell{padding:16px}.topbar{margin-bottom:24px}.hero{margin:27px auto 23px}.hero h1{font-size:clamp(36px,10vw,55px)}.link-maker{margin-bottom:48px}.link-row{gap:7px;padding-left:12px}.link-row button{padding:12px 13px;font-size:12px}.or-divider{margin-left:-16px;margin-right:-16px}.own-heading h2{font-size:27px}}
+
 
 @media(max-width:900px){.workspace{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.side h2,.side .notice{grid-column:1/-1}.templates{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.shell{padding:13px}.hero{display:block}.tag{display:inline-block;margin-top:12px}.templates{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.template-info{padding:10px}.workspace{gap:10px}.side{display:block}.preview-wrap{min-height:280px;padding:8px}.preview-wrap canvas{height:430px}.topbar{align-items:flex-start}.toplinks a{padding:8px;font-size:12px}}
@@ -28,7 +30,7 @@ body{background:#080909;font-family:Inter,ui-sans-serif,system-ui,-apple-system,
 <div class="shell">
 <header class="topbar"><a class="brand" href="index.html">RELLIFY</a><nav class="toplinks"><a href="index.html">Home</a><a href="games.html">Games</a><a href="photo.html">Photo Enhance</a></nav></header>
 <section class="hero"><div><h1>Pake <span class="lime">template viral</span><br> dengan fotomu sendiri</h1></div></section>
-<section class="link-maker"><label for="templateLink">Bikin template dari link</label><div class="link-row"><span class="link-icon">↗</span><input id="templateLink" type="url" placeholder="Tempel link video atau template..." autocomplete="url"><button id="makeFromLink" type="button">Buat template</button></div><p class="link-hint">Bisa dari link CapCut, Alight Motion, atau video TikTok & YouTube yang ada link templatenya.</p></section>
+<section class="link-maker"><label for="templateLink">Bikin template dari link</label><div class="link-row"><span class="link-icon">↗</span><input id="templateLink" type="url" placeholder="Tempel link video atau template..." autocomplete="url"><button id="makeFromLink" type="button">Buat template</button></div><p class="link-hint">Impor video publik TikTok/YouTube atau tautan langsung MP4/WebM. Link proyek CapCut/Alight Motion belum bisa dibaca sebagai timeline.</p></section>
 <div class="or-divider">ATAU</div>
 <section class="own-heading"><h2>Bikin template sendiri</h2><p>Upload fotomu sendiri, pilih gaya, lalu simpan jadi video.</p></section>
 <div class="tabs" id="tabs"><button class="tab active" data-filter="all">Semua</button><button class="tab" data-filter="cinema">Cinematic</button><button class="tab" data-filter="clean">Minimal</button><button class="tab" data-filter="neon">Modern</button></div>
@@ -51,7 +53,7 @@ body{background:#080909;font-family:Inter,ui-sans-serif,system-ui,-apple-system,
 <div class="field"><label for="quality">Kualitas video</label><select id="quality"><option value="720">720 × 1280</option><option value="1080" selected>1080 × 1920</option></select></div>
 <div class="actions"><button class="btn" id="play">Preview</button><button class="btn primary" id="export" disabled>Export video</button></div>
 <div class="status" id="exportStatus"></div>
-<div class="notice">Versi beta: export awal memakai format WebM yang didukung browser. Export MP4 dan impor link CapCut/Alight Motion akan ditambahkan setelah mesin render dan parser yang sesuai disiapkan.</div>
+<div class="notice">Impor link mengambil beberapa frame dari video sumber untuk dijadikan foto di timeline. Efek, transisi, musik, dan layer dari proyek CapCut/Alight Motion tidak ikut terbawa. Export saat ini menggunakan WebM.</div>
 </div></aside>
 </section>
 <footer class="footer">RELLIFY STUDIO · Your creativity, in your browser.</footer>
@@ -73,7 +75,60 @@ document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>
 quality.addEventListener('change',()=>{const w=Number(quality.value);canvas.width=w===720?720:1080;canvas.height=w===720?1280:1920;draw()});
 document.getElementById('play').onclick=()=>{if(!items.length){setStatus('Upload foto terlebih dahulu.');return}if(playing){playing=false;clearInterval(playTimer);setStatus('Preview dijeda');return}playing=true;let i=active;setStatus('Preview berjalan');playTimer=setInterval(()=>{if(!playing){clearInterval(playTimer);return}active=i++%items.length;renderList();draw()},Number(duration.value)*1000)};
 document.getElementById('export').onclick=async()=>{if(!items.length)return;const btn=document.getElementById('export'),out=document.getElementById('exportStatus');if(!canvas.captureStream||!window.MediaRecorder){out.textContent='Browser ini belum mendukung perekaman video.';return}btn.disabled=true;out.textContent='Menyiapkan render…';const fps=30,stream=canvas.captureStream(fps),mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));if(!mime){out.textContent='Format video tidak didukung browser ini.';btn.disabled=false;return}const recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:quality.value==='1080'?6500000:3500000}),chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{const blob=new Blob(chunks,{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='rellify-video.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);stream.getTracks().forEach(t=>t.stop());btn.disabled=false;out.textContent='Video berhasil dibuat dan diunduh.'};recorder.start();let i=0;const frameMs=Number(duration.value)*1000;const renderFrame=()=>{active=i;draw(i);i++;if(i<items.length)setTimeout(renderFrame,frameMs);else setTimeout(()=>recorder.stop(),frameMs)};renderFrame();out.textContent='Merender '+items.length+' foto…'};
-document.getElementById('makeFromLink').addEventListener('click',()=>{const value=document.getElementById('templateLink').value.trim();if(!value){alert('Tempel link template terlebih dahulu.');return}alert('Fitur impor template dari link belum tersedia. Untuk sekarang, gunakan editor foto di bawah.');});
+async function waitForMediaEvent(media,eventName){return new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Waktu tunggu video habis.')),15000);const done=()=>{clearTimeout(timer);media.removeEventListener(eventName,done);media.removeEventListener('error',fail);resolve()};const fail=()=>{clearTimeout(timer);media.removeEventListener(eventName,done);reject(new Error('Video tidak bisa dibaca browser. Pastikan link publik dan mengizinkan akses lintas situs (CORS).'))};media.addEventListener(eventName,done,{once:true});media.addEventListener('error',fail,{once:true})})}
+async function importVideoFrames(sourceUrl){
+  const video=document.createElement('video');video.crossOrigin='anonymous';video.muted=true;video.playsInline=true;video.preload='auto';video.src=sourceUrl;
+  await waitForMediaEvent(video,'loadedmetadata');
+  if(!Number.isFinite(video.duration)||video.duration<=0)throw new Error('Durasi video tidak terbaca.');
+  const count=Math.min(12,Math.max(1,Math.ceil(video.duration/2.5)));
+  const temp=document.createElement('canvas');temp.width=540;temp.height=960;const tctx=temp.getContext('2d');
+  const newItems=[];
+  for(let i=0;i<count;i++){
+    const time=count===1?0:Math.min(Math.max(0,video.duration-0.15),i*(video.duration/count));
+    video.currentTime=time;
+    await waitForMediaEvent(video,'seeked');
+    const scale=Math.max(temp.width/video.videoWidth,temp.height/video.videoHeight);
+    const sw=video.videoWidth*scale,sh=video.videoHeight*scale;
+    tctx.fillStyle='#0b0c0d';tctx.fillRect(0,0,temp.width,temp.height);
+    tctx.drawImage(video,(temp.width-sw)/2,(temp.height-sh)/2,sw,sh);
+    const blob=await new Promise((resolve,reject)=>temp.toBlob(b=>b?resolve(b):reject(new Error('Gagal mengambil frame video. Periksa izin CORS sumber video.')),'image/jpeg',.9));
+    const file=new File([blob], 'import-frame-'+(i+1)+'.jpg',{type:'image/jpeg'});
+    const url=URL.createObjectURL(blob),img=new Image();img.src=url;await img.decode();newItems.push({file,url,img});
+  }
+  return newItems;
+}
+document.getElementById('makeFromLink').addEventListener('click',async()=>{
+  const input=document.getElementById('templateLink'),button=document.getElementById('makeFromLink'),value=input.value.trim();
+  if(!value){setStatus('Tempel link video terlebih dahulu.');input.focus();return}
+  let parsed;try{parsed=new URL(value)}catch{setStatus('Format URL tidak valid.');return}
+  if(!['https:','http:'].includes(parsed.protocol)){setStatus('Gunakan link HTTPS atau HTTP yang valid.');return}
+  const host=parsed.hostname.toLowerCase();
+  const isTikTok=host==='tiktok.com'||host.endsWith('.tiktok.com');
+  const isYouTube=['youtube.com','www.youtube.com','m.youtube.com','youtu.be','www.youtu.be'].includes(host);
+  const isCapcut=host==='capcut.com'||host.endsWith('.capcut.com');
+  const isAlight=host==='alightmotion.com'||host.endsWith('.alightmotion.com');
+  if(isCapcut||isAlight){setStatus('Link proyek '+(isCapcut?'CapCut':'Alight Motion')+' tidak menyediakan data timeline yang bisa diimpor di sini. Ekspor videonya sebagai MP4, lalu gunakan link file MP4 publik.');return}
+  const direct=/\.(mp4|webm|mov)(\?|#|$)/i.test(parsed.pathname+parsed.search);
+  if(!direct&&!isTikTok&&!isYouTube){setStatus('Gunakan link TikTok, YouTube, atau URL file MP4/WebM langsung.');return}
+  button.disabled=true;button.textContent='Mengimpor…';setStatus('Mengambil video sumber…');
+  try{
+    let mediaUrl=value;
+    if(isTikTok||isYouTube){
+      const endpoint=isTikTok?'/api/tiktok?format=mp4&url=':'/api/youtube?format=mp4&quality=720&url=';
+      const response=await fetch(endpoint+encodeURIComponent(value));
+      const data=await response.json();
+      if(!response.ok||!data.success||!data.media_url)throw new Error(data.error||'Video tidak bisa diambil dari platform tersebut.');
+      mediaUrl=data.media_url;
+    }
+    setStatus('Mengambil frame video untuk timeline…');
+    const imported=await importVideoFrames(mediaUrl);
+    items.forEach(item=>URL.revokeObjectURL(item.url));
+    items=imported;active=0;renderList();draw();setStatus(imported.length+' frame berhasil diimpor ke timeline.');
+    document.getElementById('exportStatus').textContent='Sumber video berhasil diimpor sebagai frame foto. Atur teks dan template, lalu export.';
+    document.querySelector('.workspace').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(error){setStatus(error.message||'Gagal mengimpor video. Coba link lain.')}
+  finally{button.disabled=false;button.textContent='Buat template'}
+});
 draw();
 </script>
 </body></html>
