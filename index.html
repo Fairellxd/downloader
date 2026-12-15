@@ -90,6 +90,42 @@ body.light .field select option{background:#fffefa;color:#20231f}
 @media(max-width:620px){.options{padding:14px}.field select{min-height:56px}}
 
 </style>
+<style>
+/* Responsive layout: tablets, phones and desktop */
+@media (min-width: 621px) and (max-width: 1024px){
+ body{padding:22px 20px}
+ .container{width:min(100%,860px);padding:clamp(24px,4vw,34px);border-radius:22px}
+ .logo h1{font-size:clamp(2.4rem,5vw,3rem)}
+ .input-group{align-items:stretch;gap:12px}
+ .input-wrap input{min-height:54px;font-size:16px}
+ .btn-process{min-width:132px;min-height:54px}
+ .options{padding:18px}
+ .field select{min-height:58px;font-size:16px}
+ .media-box video{max-height: min(58vh,560px)}
+ .history-item{min-height:54px}
+}
+@media (max-width: 820px){
+ .container{max-width:760px}
+ .top{justify-content:center;flex-wrap:wrap}
+ .nav,.theme{min-height:42px}
+}
+@media (max-width: 620px){
+ body{padding:10px}
+ .container{width:100%;padding:18px 14px;border-radius:18px}
+ .top{justify-content:stretch;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .top .theme{grid-column:1/-1}
+ .logo h1{font-size:2.2rem}
+ .platform{width:100%;min-width:0}
+ .input-group{display:grid;grid-template-columns:1fr}
+ .input-wrap input{font-size:16px;min-height:52px}
+ .btn-process{width:100%;min-height:50px}
+ .options{padding:13px}
+ .info{align-items:stretch}
+ .title{min-width:0}
+ .media-box video{max-height:52vh}
+ .history-item{min-width:0}
+}
+</style>
 </head>
 <body>
 <div class="startup" id="startup"><div class="startup-inner"><div class="startup-logo">RELLIFY</div><div class="startup-spinner"></div><div class="startup-text">Rellify sedang menyiapkan halaman</div></div></div>
