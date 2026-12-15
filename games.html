@@ -85,6 +85,25 @@ canvas{background:radial-gradient(ellipse at 50% 0%,#c8a96b0b,transparent 60%),#
 @media(max-width:600px){body{padding:12px}.top{align-items:flex-start}.tools{flex-wrap:wrap;justify-content:flex-end}.tools .btn{font-size:.72rem;padding:9px}.head{grid-template-columns:1fr;padding:25px 0 22px}.hero-card{min-height:125px}.games{gap:10px}.game{min-height:170px}.game-art{height:82px}.game-info{padding:13px}.game h2{font-size:.9rem}.game p{font-size:.72rem}.game-meta{font-size:.58rem}.section-row{align-items:start}.panel{padding:16px}.panel:before{margin:-16px 8% 17px}.footer-games{font-size:.65rem}}
 
 </style>
+<style>
+/* Responsive refinements for tablet and mobile screens */
+@media (min-width: 701px) and (max-width: 1100px){
+ body{padding-left:18px;padding-right:18px}
+ .container,.wrapper,.main-container,main{max-width:100%;width:100%}
+ .games-grid,.game-grid,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .game-card,.game-panel,.game-section{min-width:0}
+ canvas{max-width:100%;height:auto;touch-action:manipulation}
+ #chessBoard{width:min(100%,min(68vw,560px));aspect-ratio:1}
+}
+@media (max-width: 700px){
+ body{padding-left:10px;padding-right:10px}
+ .games-grid,.game-grid,.grid{grid-template-columns:minmax(0,1fr)}
+ .game-card,.game-panel,.game-section{min-width:0;width:100%}
+ canvas{max-width:100%;height:auto;touch-action:manipulation}
+ #chessBoard{width:min(100%,92vw);aspect-ratio:1}
+ button,select,input{max-width:100%}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
