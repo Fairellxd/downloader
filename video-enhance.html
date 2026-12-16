@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d"><title>Video Enhance — Rellify</title>
+<style>
+:root{--bg:#0b0c0d;--card:#131716;--input:#1b1e1d;--border:#303633;--text:#f4f3ee;--muted:#9ba39d;--accent:#c8a96b;--sage:#8b9b86}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:22px;background:radial-gradient(ellipse at 15% 5%,#c8a96b12,transparent 35%),var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif}
+.shell{max-width:1050px;margin:auto;border:1px solid var(--border);border-radius:22px;background:var(--card);overflow:hidden;box-shadow:0 24px 70px #0006}
+header{display:flex;justify-content:space-between;align-items:center;padding:19px 24px;border-bottom:1px solid var(--border)}
+.brand{color:var(--accent);font-weight:800;letter-spacing:.18em;text-decoration:none}.back{color:var(--text);text-decoration:none;border:1px solid var(--border);padding:9px 13px;border-radius:10px}
+.intro{padding:34px 28px 22px}.eyebrow{color:var(--sage);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}.intro h1{font-size:clamp(2rem,5vw,3rem);margin:10px 0}.intro p{color:var(--muted);line-height:1.6;max-width:650px}
+main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:18px;padding:0 24px 25px}.panel{min-width:0;padding:19px;border:1px solid var(--border);border-radius:16px;background:#101412}.panel h2{font-size:1rem;margin:0 0 8px}.hint{font-size:.82rem;color:var(--muted);line-height:1.5;margin:0 0 15px}
+.drop{display:grid;place-items:center;min-height:230px;padding:20px;border:1px dashed #c8a96b77;border-radius:14px;background:#c8a96b08;text-align:center;cursor:pointer}.drop input{max-width:100%;margin-top:12px}.drop strong{display:block}.drop small{display:block;color:var(--muted);margin-top:7px}
+video{display:none;width:100%;max-height:480px;background:#050606;border-radius:12px;margin-top:14px}
+.details{display:none;justify-content:space-between;gap:10px;color:var(--muted);font-size:.76rem;margin-top:10px;overflow-wrap:anywhere}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice label{padding:13px;border:1px solid var(--border);border-radius:11px;cursor:pointer}.choice input{accent-color:var(--accent)}.choice label:has(input:checked){border-color:var(--accent);background:#c8a96b12}
+select{width:100%;margin-top:8px;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--input);color:var(--text)}
+button.action{width:100%;margin-top:17px;padding:14px;border:1px solid #c8a96b80;border-radius:11px;background:linear-gradient(110deg,#c8a96b,#dfc58f);color:#171813;font-weight:800;cursor:pointer}
+button.action:disabled{opacity:.5;cursor:not-allowed}
+.notice{margin-top:14px;padding:13px;border:1px solid #8b9b8645;border-radius:11px;background:#8b9b860c;color:var(--muted);font-size:.76rem;line-height:1.6}
+.status{margin-top:12px;color:var(--sage);font-size:.8rem;overflow-wrap:anywhere}
+footer{padding:16px 24px;border-top:1px solid var(--border);color:var(--muted);font-size:.72rem}
+@media(max-width:760px){body{padding:10px}.intro{padding:27px 18px 18px}main{grid-template-columns:1fr;padding:0 14px 16px}header{padding:15px}.panel{padding:15px}}
+</style>
+</head>
+<body><div class="shell">
+<header><a class="brand" href="index.html">RELLIFY</a><a class="back" href="index.html">← Downloader</a></header>
+<section class="intro"><div class="eyebrow">Rellify / Video Lab</div><h1>Video Enhance</h1><p>Masukkan video TikTok yang baru diunduh, tinjau videonya, lalu siapkan pengaturan output. File diproses di perangkat jika engine lokal sudah tersedia.</p></section>
+<main>
+<section class="panel"><h2>Source video</h2><p class="hint">Video hasil download bisa diteruskan otomatis dari halaman downloader. Kamu juga bisa memilih file secara manual.</p>
+<label class="drop" for="videoInput"><span><strong>Pilih video</strong><small>MP4, WEBM, atau MOV · Maksimal 250 MB</small><input id="videoInput" type="file" accept="video/mp4,video/webm,video/quicktime"></span></label>
+<video id="preview" controls playsinline></video><div class="details" id="details"><span id="filename"></span><span id="filesize"></span></div><div class="status" id="status" role="status">Mencari video dari downloader...</div></section>
+<section class="panel"><h2>Output settings</h2><p class="hint">Pilih target ukuran. Pilihan ini belum menjalankan AI upscaling.</p>
+<div class="choice"><label><input type="radio" name="resolution" value="720p" checked> 720p</label><label><input type="radio" name="resolution" value="1080p"> 1080p</label><label><input type="radio" name="resolution" value="2k"> 2K</label><label><input type="radio" name="resolution" value="4k"> 4K</label></div>
+<label class="hint" for="level" style="display:block;margin-top:18px">Enhancement level</label><select id="level"><option>Balanced</option><option selected>High</option><option>Maximum</option></select>
+<button class="action" id="process" disabled>AI engine belum tersedia</button>
+<div class="notice">Status saat ini: video dapat diteruskan dan dipratinjau, tetapi AI video upscaling belum aktif. Tombol proses sengaja belum diaktifkan agar Rellify tidak menghasilkan file palsu yang hanya diubah resolusinya tanpa peningkatan AI.</div>
+</section></main><footer>RELLIFY · Video Lab</footer></div>
+<script>
+const input=document.getElementById('videoInput'),preview=document.getElementById('preview'),details=document.getElementById('details'),filename=document.getElementById('filename'),filesize=document.getElementById('filesize'),status=document.getElementById('status');let objectUrl=null;
+function showFile(file){if(!file)return;if(!file.type.startsWith('video/')){status.textContent='Format file bukan video.';return}if(file.size>250*1024*1024){status.textContent='Ukuran file melebihi batas 250 MB.';return}if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(file);preview.src=objectUrl;preview.style.display='block';details.style.display='flex';filename.textContent=file.name;filesize.textContent=(file.size/1024/1024).toFixed(1)+' MB';status.textContent='Video siap ditinjau. AI upscaling belum aktif.'}
+input.addEventListener('change',()=>showFile(input.files&&input.files[0]));
+(async()=>{try{const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('rellify-media',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('videos'))r.result.createObjectStore('videos')};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});const item=await new Promise((resolve,reject)=>{const r=db.transaction('videos','readonly').objectStore('videos').get('latest');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});db.close();if(item&&item.blob){const file=new File([item.blob],item.name||'tiktok-video.mp4',{type:item.type||item.blob.type||'video/mp4'});showFile(file);status.textContent='Video dari downloader berhasil diteruskan.'}else status.textContent='Belum ada video tersimpan. Pilih file hasil download secara manual.'}catch(e){status.textContent='Pilih file video secara manual untuk melanjutkan.'}})();
+window.addEventListener('beforeunload',()=>{if(objectUrl)URL.revokeObjectURL(objectUrl)});
+</script></body></html>
