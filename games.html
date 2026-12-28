@@ -104,6 +104,45 @@ canvas{background:radial-gradient(ellipse at 50% 0%,#c8a96b0b,transparent 60%),#
  button,select,input{max-width:100%}
 }
 </style>
+<style id="rellify-game-thumbnails">
+.games{align-items:stretch}
+.game{min-height:0;display:flex;flex-direction:column}
+.game-art{height:142px;flex:none;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid #303b35;background:radial-gradient(ellipse at 50% 55%,#c8a96b1c,transparent 62%),linear-gradient(135deg,#202923,#111719)}
+.game-art:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,#ffffff06 50%,transparent 75%);pointer-events:none}
+.game-art svg{position:relative;z-index:1;width:100%;height:100%;padding:12px 18px;filter:drop-shadow(0 8px 16px #0005)}
+.art-kicker{position:absolute;z-index:2;top:12px;left:14px;color:#b8c0b5;font:700 .61rem Manrope,sans-serif;letter-spacing:.16em}
+.game-info{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:16px 17px 15px}
+.game-info h2{font-size:1rem;margin:0 0 6px}
+.game-info p{font-size:.79rem;line-height:1.5}
+.game-meta{width:100%;margin-top:auto;padding-top:15px}
+.number-tiles{display:grid;grid-template-columns:repeat(4,43px);gap:7px;transform:rotate(-7deg)}
+.number-tiles i{display:grid;place-items:center;aspect-ratio:1;border:1px solid #d9bd7b55;border-radius:10px;background:linear-gradient(145deg,#b99455,#574a32);color:#fff3d7;font:800 1.1rem Manrope,sans-serif;box-shadow:0 7px 16px #0004}
+.number-tiles i:nth-child(2){background:linear-gradient(145deg,#8b9b86,#405247)}
+.number-tiles i:nth-child(3){background:linear-gradient(145deg,#c8a96b,#82643b)}
+.number-tiles i:nth-child(4){background:linear-gradient(145deg,#596e60,#293c32)}
+.memory-tiles{display:grid;grid-template-columns:repeat(3,43px);gap:7px;transform:rotate(5deg)}
+.memory-tiles i{display:grid;place-items:center;width:43px;height:48px;border:1px solid #c8a96b66;border-radius:8px;background:linear-gradient(145deg,#28352e,#141b18);color:#dfc58d;font:700 1.15rem Manrope,sans-serif;box-shadow:0 7px 16px #0004}
+.memory-tiles i:nth-child(2),.memory-tiles i:nth-child(4),.memory-tiles i:nth-child(5){color:#87988b;background:linear-gradient(145deg,#1c2722,#111715)}
+.reaction-orb{display:grid;place-items:center;width:76px;height:76px;border:1px solid #c8a96b88;border-radius:50%;background:radial-gradient(circle,#c8a96b44,#c8a96b08 65%);box-shadow:0 0 35px #c8a96b25}
+.reaction-orb span{color:#e5ce98;font:800 2.5rem Manrope,sans-serif;text-shadow:0 0 18px #c8a96b88}
+.aim-reticle{position:relative;width:86px;height:86px;border:2px solid #c8a96b;border-radius:50%;box-shadow:0 0 0 12px #c8a96b12,0 0 0 24px #c8a96b08}
+.aim-reticle:before,.aim-reticle:after{content:"";position:absolute;background:#c8a96b88}
+.aim-reticle:before{width:120px;height:1px;left:-19px;top:41px}.aim-reticle:after{height:120px;width:1px;top:-19px;left:41px}
+.aim-reticle i{position:absolute;inset:26px;border:2px solid #e5ce98;border-radius:50%;background:#c8a96b33}
+.ttt-art{display:grid;grid-template-columns:repeat(3,35px);gap:4px;transform:rotate(-6deg)}
+.ttt-art i{display:grid;place-items:center;width:35px;height:35px;border:1px solid #65766966;border-radius:6px;background:#1b2922;color:#d9c18c;font:700 1.35rem Manrope,sans-serif}
+.ttt-art i:nth-child(2),.ttt-art i:nth-child(4){color:#9caf9d}
+.pong-art{width:180px;height:82px;position:relative;border:1px solid #71827655;border-radius:9px;background:linear-gradient(90deg,transparent 49.5%,#8b9b8655 50%,transparent 50.5%),#111a17}
+.pong-art i{position:absolute;top:20px;width:7px;height:42px;border-radius:5px;background:#c8a96b;box-shadow:0 0 13px #c8a96b55}
+.pong-art i:first-child{left:13px}.pong-art i:last-child{right:13px;background:#8b9b86}
+.pong-art b{position:absolute;left:92px;top:34px;width:12px;height:12px;border-radius:50%;background:#e5ce98;box-shadow:0 0 15px #e5ce9888}
+.art-flappy{background:radial-gradient(ellipse at 35% 50%,#8b9b8628,transparent 55%),linear-gradient(135deg,#1c2925,#111719)}
+.game:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+body.light .game-art{background:radial-gradient(ellipse at 50% 55%,#c8a96b20,transparent 62%),linear-gradient(135deg,#e9e9dd,#dfe4dc);border-bottom-color:var(--border)}
+body.light .art-flappy{background:linear-gradient(135deg,#e2e9df,#f0eee5)}
+@media(max-width:900px){.game-art{height:132px}}
+@media(max-width:600px){.game-art{height:118px}.number-tiles{grid-template-columns:repeat(4,37px);gap:6px}.memory-tiles{grid-template-columns:repeat(3,38px);gap:6px}.memory-tiles i{width:38px;height:42px}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -111,14 +150,14 @@ canvas{background:radial-gradient(ellipse at 50% 0%,#c8a96b0b,transparent 60%),#
 <section class="head"><div class="head-copy"><div class="eyebrow">Rellify / Play Lab</div><div class="logo">Mini games.<br>Maximum focus.</div><div class="sub">Pilih tantangan, pecahkan skor terbaikmu, dan simpan progres di browser ini.</div></div><div class="hero-card"><div class="eyebrow">◈ Arcade collection</div><strong>Sembilan tantangan. Satu tempat.</strong><small>REAKSI · LOGIKA · AKURASI · KETANGKASAN</small></div></section>
 <div class="section-row"><div><h2>Pilih permainan</h2><p>Tekan salah satu kartu untuk mulai bermain.</p></div><div class="count">09 GAMES / LOCAL SCORE</div></div>
 <div class="games">
-<div class="game" data-game="snake"><h2>⌁ Snake</h2><p>Panah / tombol sentuh.</p></div>
-<div class="game" data-game="2048"><h2>▦ 2048</h2><p>Gabungkan angka.</p></div>
-<div class="game" data-game="memory"><h2>▤ Memory Card</h2><p>Cari semua pasangan.</p></div>
-<div class="game" data-game="reaction"><h2>ϟ Reaction Test</h2><p>Uji kecepatan reaksi.</p></div>
-<div class="game" data-game="aim"><h2>⊙ Aim Challenge</h2><p>Klik target sebanyak mungkin.</p></div>
-<div class="game" data-game="ttt"><h2>× Tic-Tac-Toe</h2><p>Lawan bot.</p></div>
-<div class="game" data-game="pong"><h2>∿ Pong</h2><p>Lawan paddle bot.</p></div>
-<div class="game" data-game="flappy"><h2>⌃ Sky Hopper</h2><p>Game terbang original.</p></div>
+<div class="game" data-game="snake" tabindex="0" role="button" aria-label="Main Snake"><div class="game-art art-snake" aria-hidden="true"><span class="art-kicker">ARCADE / 01</span><svg viewBox="0 0 320 120"><g stroke="#8b9b86" stroke-opacity=".18"><path d="M0 30H320M0 60H320M0 90H320M40 0V120M80 0V120M120 0V120M160 0V120M200 0V120M240 0V120M280 0V120"/></g><path d="M55 80H95V40H175V80H235" fill="none" stroke="#a8c39a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="235" cy="80" r="8" fill="#e5ce98"/><circle cx="55" cy="80" r="8" fill="#e5ce98"/></svg></div><div class="game-info"><h2>⌁ Snake</h2><p>Panah / tombol sentuh.</p><div class="game-meta"><span>ARCADE</span><span>PLAY ↗</span></div></div></div>
+<div class="game" data-game="2048" tabindex="0" role="button" aria-label="Main 2048"><div class="game-art art-2048" aria-hidden="true"><span class="art-kicker">PUZZLE / 02</span><div class="number-tiles"><i>2</i><i>4</i><i>8</i><i>16</i></div></div><div class="game-info"><h2>▦ 2048</h2><p>Gabungkan angka.</p><div class="game-meta"><span>PUZZLE</span><span>PLAY ↗</span></div></div></div>
+<div class="game" data-game="memory" tabindex="0" role="button" aria-label="Main Memory Card"><div class="game-art art-memory" aria-hidden="true"><span class="art-kicker">MEMORY / 03</span><div class="memory-tiles"><i>◆</i><i>?</i><i>●</i><i>?</i><i>?</i><i>◆</i></div></div><div class="game-info"><h2>▤ Memory Card</h2><p>Cari semua pasangan.</p><div class="game-meta"><span>MEMORY</span><span>PLAY ↗</span></div></div></div>
+<div class="game" data-game="reaction" tabindex="0" role="button" aria-label="Main Reaction Test"><div class="game-art art-reaction" aria-hidden="true"><span class="art-kicker">REFLEX / 04</span><div class="reaction-orb"><span>ϟ</span></div></div><div class="game-info"><h2>ϟ Reaction Test</h2><p>Uji kecepatan reaksi.</p><div class="game-meta"><span>REFLEX</span><span>PLAY ↗</span></div></div></div>
+<div class="game" data-game="aim" tabindex="0" role="button" aria-label="Main Aim Challenge"><div class="game-art art-aim" aria-hidden="true"><span class="art-kicker">ACCURACY / 05</span><div class="aim-reticle"><i></i></div></div><div class="game-info"><h2>⊙ Aim Challenge</h2><p>Klik target sebanyak mungkin.</p><div class="game-meta"><span>ACCURACY</span><span>PLAY ↗</span></div></div></div>
+<div class="game" data-game="ttt" tabindex="0" role="button" aria-label="Main Tic-Tac-Toe"><div class="game-art art-ttt" aria-hidden="true"><span class="art-kicker">STRATEGY / 06</span><div class="ttt-art"><i>×</i><i>○</i><i></i><i>○</i><i>×</i><i></i><i></i><i></i><i>×</i></div></div><div class="game-info"><h2>× Tic-Tac-Toe</h2><p>Lawan bot.</p><div class="game-meta"><span>STRATEGY</span><span>PLAY ↗</span></div></div></div>
+<div class="game" data-game="pong" tabindex="0" role="button" aria-label="Main Pong"><div class="game-art art-pong" aria-hidden="true"><span class="art-kicker">ARCADE / 07</span><div class="pong-art"><i></i><b></b><i></i></div></div><div class="game-info"><h2>∿ Pong</h2><p>Lawan paddle bot.</p><div class="game-meta"><span>ARCADE</span><span>PLAY ↗</span></div></div></div>
+<div class="game" data-game="flappy" tabindex="0" role="button" aria-label="Main Sky Hopper"><div class="game-art art-flappy" aria-hidden="true"><span class="art-kicker">SKILL / 08</span><svg viewBox="0 0 320 120"><path d="M245 0V37H285V0M245 83V120H285V83" fill="#8b9b86" fill-opacity=".8"/><path d="M0 90Q80 70 160 90T320 88" fill="none" stroke="#c8a96b" stroke-opacity=".2" stroke-width="2"/><circle cx="105" cy="58" r="17" fill="#e5ce98"/><path d="M92 58L72 48L78 67Z" fill="#8b9b86"/><circle cx="111" cy="53" r="2.5" fill="#18201a"/></svg></div><div class="game-info"><h2>⌃ Sky Hopper</h2><p>Game terbang original.</p><div class="game-meta"><span>SKILL</span><span>PLAY ↗</span></div></div></div>
 </div>
 <div class="game" data-game="chess" tabindex="0" role="button" aria-label="Main Catur"><div class="game-art" style="--art-glow:#c8a96b"><span class="game-index">09 / 09</span><span class="game-open">↗</span><span class="game-symbol">♞</span></div><div class="game-info"><h2>Catur</h2><p>Hadapi bot dengan tingkat kesulitan yang bisa dipilih.</p><div class="game-meta"><span>STRATEGY</span><span>VS BOT</span></div></div></div>
 <section class="panel" id="chess"><h2>♞ Catur</h2><p class="hint">Kamu bermain putih. Pilih bidak lalu pilih kotak tujuan.</p><div class="chess-controls"><label for="chessDifficulty">Kesulitan bot</label><select id="chessDifficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option><option value="insane">Insane</option><option value="wni">WNI — Hukum yang memimpin</option></select><button class="btn alt" id="chessNew">↻ Game baru</button></div><div class="chess-layout"><div id="chessBoard" class="chess-board" role="grid" aria-label="Papan catur"></div><aside class="chess-info"><div class="chess-status" id="chessStatus" role="status" aria-live="polite">Giliran kamu — putih.</div><div class="chess-legend"><span>♔ Putih</span><span>♚ Hitam (bot)</span></div><p class="hint">Easy: acak. Normal: strategi dasar. Hard dan Insane: bot menghitung beberapa langkah ke depan. Mode WNI adalah mode bercanda yang mengklaim kamu kalah.</p></aside></div></section>
