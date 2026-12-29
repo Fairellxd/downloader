@@ -21,7 +21,7 @@
     .mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #c8a96b77;border-radius:13px;background:linear-gradient(145deg,#c8a96b25,#8b9b8610);color:var(--gold);font:800 1.35rem Manrope,sans-serif}
     .brand-name{font:800 .94rem Manrope,sans-serif;letter-spacing:.17em}.brand-name small{display:block;margin-top:4px;color:var(--muted);font:600 .61rem 'DM Sans',sans-serif;letter-spacing:.2em}
     .status{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #d28d7844;border-radius:999px;background:#d28d780d;color:#e1a18d;font-size:.66rem;font-weight:700;letter-spacing:.13em}
-    .status i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 12px #d28d78}
+    .status i{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 #d28d7880,0 0 12px #d28d78;animation:statusPulse 1.8s ease-out infinite}
     .card{position:relative;overflow:hidden;padding:clamp(24px,5vw,42px);border:1px solid var(--border);border-radius:25px;background:linear-gradient(145deg,#c8a96b0c,transparent 42%),var(--card);box-shadow:0 28px 80px #0008;backdrop-filter:blur(18px)}
     .card:before{content:"";position:absolute;top:0;left:9%;right:9%;height:1px;background:linear-gradient(90deg,transparent,var(--gold2),var(--sage),transparent)}
     .eyebrow{display:flex;align-items:center;gap:9px;color:var(--gold);font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
@@ -44,6 +44,7 @@
     footer{display:flex;justify-content:space-between;gap:12px;margin-top:17px;padding:0 4px;color:#747e77;font-size:.68rem;letter-spacing:.06em}
     footer b{color:var(--gold);font-weight:700}
     @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes statusPulse{0%{box-shadow:0 0 0 0 #d28d7880,0 0 8px #d28d78;opacity:1}70%{box-shadow:0 0 0 7px #d28d7800,0 0 16px #d28d78;opacity:.82}100%{box-shadow:0 0 0 0 #d28d7800,0 0 8px #d28d78;opacity:1}}
     @media(max-width:560px){body{padding:16px}.top{align-items:flex-start}.status{font-size:.58rem;padding:7px 9px}.mark{width:38px;height:38px}.details{grid-template-columns:1fr}.detail{padding:13px}.detail label{margin-bottom:5px}.actions{display:grid;grid-template-columns:1fr}.btn{width:100%}footer{font-size:.61rem}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
