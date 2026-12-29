@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0c0d">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>Access Restricted • Rellify</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#0b0c0d;--card:#131615;--panel:#191e1b;--text:#f4f3ee;--muted:#9ba39d;--border:#303633;--gold:#c8a96b;--gold2:#e5c98b;--sage:#8b9b86;--red:#d28d78}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;padding:26px;display:grid;place-items:center;background:radial-gradient(ellipse at 14% 5%,#c8a96b14,transparent 35%),radial-gradient(ellipse at 90% 90%,#8b9b8610,transparent 34%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+    .shell{width:min(100%,760px);animation:rise .65s cubic-bezier(.2,.7,.2,1) both}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text)}
+    .mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #c8a96b77;border-radius:13px;background:linear-gradient(145deg,#c8a96b25,#8b9b8610);color:var(--gold);font:800 1.35rem Manrope,sans-serif}
+    .brand-name{font:800 .94rem Manrope,sans-serif;letter-spacing:.17em}.brand-name small{display:block;margin-top:4px;color:var(--muted);font:600 .61rem 'DM Sans',sans-serif;letter-spacing:.2em}
+    .status{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #d28d7844;border-radius:999px;background:#d28d780d;color:#e1a18d;font-size:.66rem;font-weight:700;letter-spacing:.13em}
+    .status i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 12px #d28d78}
+    .card{position:relative;overflow:hidden;padding:clamp(24px,5vw,42px);border:1px solid var(--border);border-radius:25px;background:linear-gradient(145deg,#c8a96b0c,transparent 42%),var(--card);box-shadow:0 28px 80px #0008;backdrop-filter:blur(18px)}
+    .card:before{content:"";position:absolute;top:0;left:9%;right:9%;height:1px;background:linear-gradient(90deg,transparent,var(--gold2),var(--sage),transparent)}
+    .eyebrow{display:flex;align-items:center;gap:9px;color:var(--gold);font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:22px;height:1px;background:var(--gold)}
+    h1{margin:18px 0 12px;font:800 clamp(2rem,6vw,3.25rem)/1.08 Manrope,sans-serif;letter-spacing:-.055em}
+    h1 span{background:linear-gradient(110deg,var(--gold2),var(--gold),var(--sage));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{max-width:570px;margin:0;color:var(--muted);font-size:.96rem;line-height:1.75}
+    .divider{height:1px;margin:27px 0;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+    .details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .detail{min-width:0;padding:15px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(135deg,#ffffff05,transparent),var(--panel)}
+    .detail label{display:block;margin-bottom:8px;color:var(--muted);font-size:.62rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+    .detail strong{display:block;overflow-wrap:anywhere;color:var(--text);font:700 .91rem Manrope,sans-serif}
+    .detail strong.accent{color:var(--gold2)}
+    .note{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:15px;border:1px solid #8b9b8633;border-radius:14px;background:#8b9b860b;color:var(--muted);font-size:.82rem;line-height:1.65}
+    .note b{color:var(--sage)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+    .btn{min-height:46px;padding:0 17px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #c8a96b66;border-radius:12px;background:linear-gradient(110deg,#d8bc7c,#b18e4c);color:#151611;text-decoration:none;font:700 .83rem Manrope,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 9px 24px #c8a96b25}
+    .btn.secondary{border-color:var(--border);background:var(--panel);color:var(--text)}
+    footer{display:flex;justify-content:space-between;gap:12px;margin-top:17px;padding:0 4px;color:#747e77;font-size:.68rem;letter-spacing:.06em}
+    footer b{color:var(--gold);font-weight:700}
+    @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:560px){body{padding:16px}.top{align-items:flex-start}.status{font-size:.58rem;padding:7px 9px}.mark{width:38px;height:38px}.details{grid-template-columns:1fr}.detail{padding:13px}.detail label{margin-bottom:5px}.actions{display:grid;grid-template-columns:1fr}.btn{width:100%}footer{font-size:.61rem}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <a class="brand" href="/" aria-label="Rellify home">
+        <span class="mark">R</span>
+        <span class="brand-name">RELLIFY<small>SECURITY LAYER</small></span>
+      </a>
+      <div class="status"><i></i> REQUEST BLOCKED</div>
+    </header>
+
+    <section class="card" aria-labelledby="title">
+      <div class="eyebrow">Rellify Web Application Firewall</div>
+      <h1 id="title">Access <span>restricted.</span></h1>
+      <p class="lead">Permintaan ini dihentikan oleh lapisan keamanan Rellify karena terdeteksi sebagai aktivitas yang tidak biasa. Halaman utama dan layanan Rellify tetap terpisah dari permintaan yang diblokir ini.</p>
+
+      <div class="divider"></div>
+      <div class="details">
+        <div class="detail"><label>Detection</label><strong class="accent" id="detection">Security rule</strong></div>
+        <div class="detail"><label>Risk score</label><strong id="score">— / 100</strong></div>
+        <div class="detail"><label>Severity</label><strong id="severity">—</strong></div>
+      </div>
+
+      <div class="note"><span aria-hidden="true">◆</span><span><b>What should you do?</b><br>Kalau kamu merasa ini kesalahan, kembali ke halaman utama dan coba lagi dengan permintaan yang wajar. Jangan mengulangi aktivitas yang memicu pemblokiran.</span></div>
+
+      <div class="actions">
+        <a class="btn" href="/">Back to Rellify</a>
+        <button class="btn secondary" type="button" onclick="location.reload()">Refresh page</button>
+      </div>
+    </section>
+    <footer><span>PROTECTED BY <b>RELLIFY WAF</b></span><span>NO VULNERABILITY · STAY SAFE</span></footer>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const detection = params.get('detected') || 'Security rule';
+    const score = Number(params.get('score'));
+    const severity = params.get('severity') || 'REVIEW';
+    document.getElementById('detection').textContent = detection.slice(0, 48);
+    document.getElementById('score').textContent = Number.isFinite(score) && params.has('score') ? Math.max(0, Math.min(100, score)) + ' / 100' : '— / 100';
+    document.getElementById('severity').textContent = severity.toUpperCase().slice(0, 20);
+  </script>
+</body>
+</html>
