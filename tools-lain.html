@@ -37,7 +37,7 @@ textarea,input{width:100%;border:1px solid var(--border);border-radius:13px;back
 document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===btn.dataset.tab));}));
 const b64bytes=bytes=>{let binary='';const chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk)binary+=String.fromCharCode(...bytes.subarray(i,i+chunk));return btoa(binary)};
 const fromB64=s=>{const bin=atob(s.trim());return Uint8Array.from(bin,c=>c.charCodeAt(0))};
-$('encode').onclick=()=>{try{$('bOutput').value=b64bytes(enc.encode($('bInput').value));showStatus('bStatus','Text encoded successfully.')}catch(e){showStatus('bStatus,'+e.message,'error')}};
+$('encode').onclick=()=>{try{$('bOutput').value=b64bytes(enc.encode($('bInput').value));showStatus('bStatus','Text encoded successfully.')}catch(e){showStatus('bStatus',e.message,'error')}};
 $('decode').onclick=()=>{try{$('bOutput').value=dec.decode(fromB64($('bInput').value),{fatal:true});showStatus('bStatus','Base64 decoded successfully.')}catch(e){showStatus('bStatus','Invalid Base64 or unsupported text encoding.','error')}};
 $('bClear').onclick=()=>{$('bInput').value='';$('bOutput').value='';clearStatus('bStatus')};
 async function copy(id,status){const value=$(id).value;if(!value){showStatus(status,'Nothing to copy yet.','error');return}try{await navigator.clipboard.writeText(value);showStatus(status,'Copied to clipboard.')}catch{ $(id).focus();$(id).select();showStatus(status,'Select and copy the highlighted text.','error')}}
