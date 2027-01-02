@@ -66,16 +66,49 @@ body.light .shell{box-shadow:0 18px 55px #5c57451a}
 <nav class="filters" aria-label="Filter tools"><button class="filter active" data-filter="all">All tools</button><button class="filter" data-filter="image">Image</button><button class="filter" data-filter="video">Video</button><button class="filter" data-filter="developer">Developer</button></nav>
 <section class="grid" id="toolGrid">
 <article class="tool" data-category="image" data-name="remove background image transparent png"><div class="tool-top"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span><span class="tag soon">COMING SOON</span></div><h2>Remove Background</h2><p>Remove an image background and export a transparent PNG.</p><button disabled>Coming soon</button></article>
-<article class="tool" data-category="image" data-name="image compressor compress jpg png webp"><div class="tool-top"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span class="tag soon">COMING SOON</span></div><h2>Image Compressor</h2><p>Reduce image file size while keeping useful visual quality.</p><button disabled>Coming soon</button></article>
-<article class="tool" data-category="image" data-name="image converter png jpg webp format"><div class="tool-top"><span class="icon"><svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3m3 3-3 3M17 17H6l3 3m-3-3 3-3"/></svg></span><span class="tag soon">COMING SOON</span></div><h2>Image Converter</h2><p>Convert images between PNG, JPG, and WebP formats.</p><button disabled>Coming soon</button></article>
-<article class="tool" data-category="image" data-name="metadata viewer exif photo details"><div class="tool-top"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span><span class="tag soon">COMING SOON</span></div><h2>Metadata Viewer</h2><p>Inspect available image metadata, including camera details.</p><button disabled>Coming soon</button></article>
-<article class="tool" data-category="video" data-name="video compressor compress mp4"><div class="tool-top"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg></span><span class="tag soon">COMING SOON</span></div><h2>Video Compressor</h2><p>Make video files smaller for easier storage and sharing.</p><button disabled>Coming soon</button></article>
+<article class="tool" data-category="image" data-name="image compressor compress jpg png webp"><div class="tool-top"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span class="tag soon">COMING SOON</span></div><h2>Image Compressor</h2><p>Reduce image file size while keeping useful visual quality.</p><button type="button" data-open="compressor">Open tool ↗</button></article>
+<article class="tool" data-category="image" data-name="image converter png jpg webp format"><div class="tool-top"><span class="icon"><svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3m3 3-3 3M17 17H6l3 3m-3-3 3-3"/></svg></span><span class="tag">AVAILABLE</span></div><h2>Image Converter</h2><p>Convert images between PNG, JPG, and WebP formats.</p><button type="button" data-open="converter">Open tool ↗</button></article>
+<article class="tool" data-category="image" data-name="metadata viewer exif photo details"><div class="tool-top"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span><span class="tag">AVAILABLE</span></div><h2>Metadata Viewer</h2><p>Inspect available image metadata, including camera details.</p><button type="button" data-open="metadata">Open tool ↗</button></article>
+<article class="tool" data-category="video" data-name="video compressor compress mp4"><div class="tool-top"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg></span><span class="tag">AVAILABLE</span></div><h2>Video Compressor</h2><p>Make video files smaller for easier storage and sharing.</p><button disabled>Coming soon</button></article>
 <article class="tool" data-category="video" data-name="watermark remover video image owned authorized"><div class="tool-top"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m4.9 4.9 14.2 14.2M8 12h8"/></svg></span><span class="tag soon">COMING SOON</span></div><h2>Watermark Editor</h2><p>Edit or cover marks on your own media or files you have permission to modify.</p><button disabled>Coming soon</button></article>
 <article class="tool" data-category="developer" data-name="base64 encoder decoder hash generator binary encrypt"><div class="tool-top"><span class="icon"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></svg></span><span class="tag">AVAILABLE</span></div><h2>Developer Tools</h2><p>Base64, text encryption, hash generator, binary converter, and file tools.</p><a href="tools-lain.html">Open tools ↗</a></article>
 <article class="tool" data-category="developer" data-name="qr code generator"><div class="tool-top"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zm5 0h2m-7 5h3m2-2v4"/></svg></span><span class="tag soon">COMING SOON</span></div><h2>QR Generator</h2><p>Create QR codes for links and plain text.</p><button disabled>Coming soon</button></article>
-<article class="tool" data-category="developer" data-name="color picker palette hex rgb"><div class="tool-top"><span class="icon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-4.8-4-8.7-9-8.7Z"/><path d="M7.5 10h.01M11 7.5h.01M15.5 9h.01"/></svg></span><span class="tag soon">COMING SOON</span></div><h2>Color Picker</h2><p>Find HEX and RGB color values from an image.</p><button disabled>Coming soon</button></article>
+<article class="tool" data-category="developer" data-name="color picker palette hex rgb"><div class="tool-top"><span class="icon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-4.8-4-8.7-9-8.7Z"/><path d="M7.5 10h.01M11 7.5h.01M15.5 9h.01"/></svg></span><span class="tag soon">COMING SOON</span></div><h2>Color Picker</h2><p>Find HEX and RGB color values from an image.</p><button type="button" data-open="color">Open tool ↗</button></article>
 </section>
 <div class="empty" id="empty">No tools match your search.</div>
+
+<section class="workbench" id="workbench" aria-hidden="true">
+ <div class="work-panel">
+  <div class="work-head"><div><span class="eyebrow">RELLIFY TOOLKIT</span><h2 id="workTitle">Image Tool</h2></div><button class="close-work" id="closeWork" aria-label="Close">×</button></div>
+  <p class="work-desc" id="workDesc">Choose an image to begin. Processing happens locally in your browser.</p>
+  <label class="upload-zone" for="workFile"><span class="upload-icon">＋</span><strong>Choose an image</strong><small>JPG, PNG, WebP · processed locally</small><input id="workFile" type="file" accept="image/*"></label>
+  <div class="work-preview" id="workPreview"><img id="workImage" alt="Selected image preview"></div>
+  <div class="work-controls" id="workControls"></div>
+  <div class="work-status" id="workStatus" role="status"></div>
+  <div class="work-actions" id="workActions"></div>
+ </div>
+</section>
+<style>
+.workbench{display:none;position:fixed;inset:0;z-index:1000;padding:18px;background:#050706c9;backdrop-filter:blur(10px);overflow:auto;align-items:center;justify-content:center}
+.workbench.open{display:flex}
+.work-panel{width:min(100%,620px);padding:24px;border:1px solid var(--border);border-radius:22px;background:var(--card);box-shadow:0 25px 90px #0009}
+.work-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.work-head h2{font:800 1.55rem Manrope,sans-serif;margin-top:5px}
+.close-work{width:40px;height:40px;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--text);font-size:1.5rem;cursor:pointer}
+.work-desc{color:var(--muted);font-size:.84rem;line-height:1.55;margin:12px 0 17px}
+.upload-zone{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:23px;border:1px dashed #c8a96b88;border-radius:15px;background:#c8a96b0a;cursor:pointer;text-align:center}
+.upload-zone input{display:none}.upload-zone strong{font-size:.88rem}.upload-zone small{color:var(--muted);font-size:.7rem}.upload-icon{font-size:1.5rem;color:var(--accent)}
+.work-preview{display:none;margin-top:15px;max-height:300px;overflow:hidden;border:1px solid var(--border);border-radius:13px;background:repeating-conic-gradient(#8882 0 25%,transparent 0 50%) 50%/18px 18px}
+.work-preview.show{display:grid;place-items:center}.work-preview img{max-width:100%;max-height:300px;object-fit:contain}
+.work-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
+.work-controls:empty{display:none}.work-field{display:flex;flex-direction:column;gap:7px;color:var(--muted);font-size:.73rem;font-weight:700}
+.work-field input,.work-field select{width:100%;min-height:43px;padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text)}
+.work-status{min-height:20px;margin-top:12px;color:var(--sage);font-size:.78rem;overflow-wrap:anywhere}
+.work-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.work-actions button,.work-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text);font-weight:700;font-size:.78rem;text-decoration:none;cursor:pointer}
+.work-actions .primary{background:linear-gradient(120deg,#d8bc7c,#b18e4c);color:#171811;border:0}
+@media(max-width:520px){.work-panel{padding:18px}.work-controls{grid-template-columns:1fr}.work-actions>*{flex:1}}
+</style>
 <footer class="footer">BUILT FOR <b>RELLIFY</b> · SIMPLE TOOLS, CLEAN WORKFLOW</footer>
 </main>
 <script>
@@ -84,6 +117,31 @@ function update(){const q=search.value.trim().toLowerCase();let shown=0;cards.fo
 filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(x=>x.classList.toggle('active',x===btn));category=btn.dataset.filter;update()}));search.addEventListener('input',update);
 const theme=document.getElementById('theme');function setTheme(light){document.body.classList.toggle('light',light);theme.textContent=light?'◐ Dark mode':'◐ Light mode';try{localStorage.setItem('rellify-theme',light?'light':'dark')}catch(e){}}
 try{setTheme(localStorage.getItem('rellify-theme')==='light')}catch(e){setTheme(false)}theme.addEventListener('click',()=>setTheme(!document.body.classList.contains('light')));
+
+const workbench=document.getElementById('workbench'),workTitle=document.getElementById('workTitle'),workDesc=document.getElementById('workDesc'),workFile=document.getElementById('workFile'),workImage=document.getElementById('workImage'),workPreview=document.getElementById('workPreview'),workControls=document.getElementById('workControls'),workStatus=document.getElementById('workStatus'),workActions=document.getElementById('workActions');
+let activeTool='',loadedImage=null,loadedFile=null,lastBlob=null;
+const toolInfo={compressor:['Image Compressor','Reduce image file size. Choose a quality level and download the optimized image.'],converter:['Image Converter','Convert your image to PNG, JPG, or WebP.'],metadata:['Metadata Viewer','Inspect basic file details and available image dimensions.'],color:['Color Picker','Click the image preview to sample a pixel and get its HEX and RGB values.']};
+function openTool(id){activeTool=id;const info=toolInfo[id];workTitle.textContent=info[0];workDesc.textContent=info[1];workbench.classList.add('open');workbench.setAttribute('aria-hidden','false');workFile.value='';loadedImage=null;loadedFile=null;lastBlob=null;workImage.removeAttribute('src');workPreview.classList.remove('show');workStatus.textContent='';workActions.innerHTML='';workControls.innerHTML='';
+if(id==='compressor')workControls.innerHTML='<label class="work-field">Quality <select id="quality"><option value=".9">High · 90%</option><option value=".75" selected>Balanced · 75%</option><option value=".55">Smaller · 55%</option></select></label><label class="work-field">Output format <select id="outFormat"><option value="image/webp">WebP</option><option value="image/jpeg">JPG</option></select></label>';
+if(id==='converter')workControls.innerHTML='<label class="work-field">Convert to <select id="outFormat"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></label>';
+if(id==='metadata')workControls.innerHTML='<div class="work-field" id="metadataInfo">File information will appear here.</div>';
+if(id==='color')workControls.innerHTML='<div class="work-field" style="grid-column:1/-1">Select a pixel by clicking the image preview. <input id="pickedColor" readonly placeholder="HEX color"></div>';
+}
+function closeTool(){workbench.classList.remove('open');workbench.setAttribute('aria-hidden','true')}
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openTool(b.dataset.open)));
+document.getElementById('closeWork').addEventListener('click',closeTool);
+workbench.addEventListener('click',e=>{if(e.target===workbench)closeTool()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTool()});
+workFile.addEventListener('change',()=>{const file=workFile.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){workStatus.textContent='Please choose a valid image file.';return}loadedFile=file;const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{loadedImage=img;workImage.src=url;workPreview.classList.add('show');workStatus.textContent='Image loaded successfully.';workActions.innerHTML='';
+if(activeTool==='metadata'){const el=document.getElementById('metadataInfo');el.innerHTML='';[['File name',file.name],['File type',file.type||'Unknown'],['File size',(file.size/1024).toFixed(1)+' KB'],['Dimensions',img.naturalWidth+' × '+img.naturalHeight+' px'],['Last modified',new Date(file.lastModified).toLocaleString()]].forEach(([k,v])=>{const line=document.createElement('div');line.textContent=k+': '+v;el.appendChild(line)})}
+if(activeTool==='color')workStatus.textContent='Click anywhere on the preview to sample a color.';
+if(activeTool==='compressor'||activeTool==='converter')workActions.innerHTML='<button class="primary" id="runImageTool">Process image</button>';
+};img.onerror=()=>workStatus.textContent='Could not read this image.';img.src=url;});
+function canvasBlob(img,type,quality){return new Promise((resolve,reject)=>{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const ctx=c.getContext('2d');if(type==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height)}ctx.drawImage(img,0,0);c.toBlob(b=>b?resolve(b):reject(new Error('This format is not supported by your browser.')),type,quality)})}
+async function processImage(){if(!loadedImage)return;try{const type=document.getElementById('outFormat').value,quality=Number(document.getElementById('quality')?.value||.92);lastBlob=await canvasBlob(loadedImage,type,quality);const ext=type==='image/jpeg'?'jpg':type.split('/')[1];const url=URL.createObjectURL(lastBlob);workActions.innerHTML='<a class="primary" download="rellify-image.'+ext+'" href="'+url+'">Download '+ext.toUpperCase()+' ↗</a>';workStatus.textContent='Done · Output size '+(lastBlob.size/1024).toFixed(1)+' KB';}catch(err){workStatus.textContent=err.message||'Could not process image.'}}
+workActions.addEventListener('click',e=>{if(e.target.closest('#runImageTool'))processImage()});
+workPreview.addEventListener('click',e=>{if(activeTool!=='color'||!loadedImage)return;const r=workImage.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*loadedImage.naturalWidth/r.width),y=Math.floor((e.clientY-r.top)*loadedImage.naturalHeight/r.height);const c=document.createElement('canvas');c.width=loadedImage.naturalWidth;c.height=loadedImage.naturalHeight;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(loadedImage,0,0);const d=ctx.getImageData(Math.max(0,Math.min(c.width-1,x)),Math.max(0,Math.min(c.height-1,y)),1,1).data;const hex='#'+[d[0],d[1],d[2]].map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();document.getElementById('pickedColor').value=hex+' · RGB '+d[0]+', '+d[1]+', '+d[2];workStatus.textContent='Color sampled: '+hex});
+
 </script>
 </body>
 </html>
