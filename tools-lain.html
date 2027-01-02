@@ -121,8 +121,8 @@ window.__rellifyLoadSodium = async function () {
   if (window.__rellifySodiumPromise) return window.__rellifySodiumPromise;
   window.__rellifySodiumPromise = new Promise((resolve, reject) => {
     const sources = [
-      'https://cdn.jsdelivr.net/npm/libsodium-wrappers@0.7.15/dist/browsers/sodium.js',
-      'https://unpkg.com/libsodium-wrappers@0.7.15/dist/browsers/sodium.js'
+      'https://cdn.jsdelivr.net/npm/libsodium@0.7.15/dist/browsers/sodium.js',
+      'https://unpkg.com/libsodium@0.7.15/dist/browsers/sodium.js'
     ];
     let index = 0;
     const loadNext = () => {
