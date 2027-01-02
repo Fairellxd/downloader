@@ -45,9 +45,16 @@ export default async function handler(req, res) {
             'Accept': 'application/json'
         };
 
+        // Keep retries inside the Vercel function's 30-second execution window.
+        const requestDeadline = Date.now() + 27000;
+
         async function fetchWithTimeout(endpoint, options = {}) {
+            const remaining = requestDeadline - Date.now();
+            if (remaining <= 500) throw new Error('TikWM request budget exhausted');
+
             const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 6000);
+            const timeoutMs = Math.min(7000, remaining - 250);
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
             try {
                 const response = await fetch(endpoint, {
                     ...options,
@@ -94,7 +101,7 @@ export default async function handler(req, res) {
             });
         }
 
-        // A failed or timed-out request must not block the remaining fallbacks.
+        // Try supported request variants, but never exceed the function time budget.
         const attempts = [() => requestTikwmGet(normalizedUrl)];
         if (originalUrl !== normalizedUrl) attempts.push(() => requestTikwmGet(originalUrl));
         attempts.push(() => requestTikwmPost(normalizedUrl));
@@ -104,6 +111,7 @@ export default async function handler(req, res) {
         let lastFailure = null;
 
         for (const attempt of attempts) {
+            if (Date.now() >= requestDeadline - 500) break;
             try {
                 const candidate = await attempt();
                 if (candidate.result?.code === 0 && candidate.result?.data) {
