@@ -115,7 +115,13 @@ textarea,input{width:100%;border:1px solid var(--border);border-radius:13px;back
 </section>
 <footer class="footer"><b>Developed by rell the dev</b> · Your text is processed locally in this browser.</footer>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/libsodium-wrappers@0.7.15/dist/browsers/sodium.js"></script>
+<script>
+window.__rellifySodiumReady = new Promise((resolve, reject) => {
+  window.__rellifySodiumReject = reject;
+  window.sodium = { onload: function (sodium) { window.sodium = sodium; resolve(sodium); } };
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/libsodium-wrappers@0.7.15/dist/browsers/sodium.js" onerror="window.__rellifySodiumReject?.(new Error('Could not load ChaCha20 library.'))"></script>
 <script>
 (()=>{const $=id=>document.getElementById(id);const enc=new TextEncoder(),dec=new TextDecoder();const showStatus=(id,msg,type='ok')=>{const el=$(id);el.textContent=msg;el.className='status show '+type};const clearStatus=id=>{$(id).className='status'};
 async function inspectWithWaf(value){try{const response=await fetch('/api/waf-inspect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:value})});let result={};try{result=await response.json()}catch{}if(response.status===403&&result.blocked){const query=new URLSearchParams({detected:String(result.detection||'Suspicious Request'),score:String(result.score||90),severity:String(result.severity||'HIGH')});location.assign('/waf.html?'+query.toString());return false}if(!response.ok||result.checked!==true){throw new Error('WAF inspection unavailable')}return true}catch(error){return false}}
@@ -139,9 +145,8 @@ async function encryptTextPayload(text,password,algorithm){
  const salt=crypto.getRandomValues(new Uint8Array(16)),nonce=crypto.getRandomValues(new Uint8Array(12)),plain=enc.encode(text);
  let cipher,algorithmId;
  if(algorithm==='CHACHA20-POLY1305'){
-  if(!window.sodium)throw Error('ChaCha20 library is unavailable. Check your connection and reload.');
-  await sodium.ready;const key=await deriveRawKey(password,salt);
-  cipher=sodium.crypto_aead_chacha20poly1305_ietf_encrypt(plain,null,null,nonce,key);algorithmId=2;
+  const sodiumLib=await window.__rellifySodiumReady;await sodiumLib.ready;const key=await deriveRawKey(password,salt);
+  cipher=sodiumLib.crypto_aead_chacha20poly1305_ietf_encrypt(plain,null,null,nonce,key);algorithmId=2;
  }else{
   const key=await deriveKey(password,salt);cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:nonce},key,plain));algorithmId=1;
  }
@@ -151,7 +156,7 @@ async function decryptTextPayload(packed,password){
  if(packed.length>=45&&dec.decode(packed.slice(0,8))==='RELLCRY2'){
   const id=packed[8],salt=packed.slice(9,25),nonce=packed.slice(25,37),cipher=packed.slice(37);
   if(id===1){const key=await deriveKey(password,salt);return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:nonce},key,cipher))}
-  if(id===2){if(!window.sodium)throw Error('ChaCha20 library is unavailable. Check your connection and reload.');await sodium.ready;const key=await deriveRawKey(password,salt);return sodium.crypto_aead_chacha20poly1305_ietf_decrypt(null,cipher,null,nonce,key)}
+  if(id===2){const sodiumLib=await window.__rellifySodiumReady;await sodiumLib.ready;const key=await deriveRawKey(password,salt);return sodiumLib.crypto_aead_chacha20poly1305_ietf_decrypt(null,cipher,null,nonce,key)}
   throw Error('Unknown Rellify encryption algorithm identifier.');
  }
  // Backward compatibility with the previous unprefixed AES-256-GCM format.
